@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi AI PRO</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+header{
+background:#ff6a00;
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:15px;
+}
+
+.card{
+background:#1c1c1c;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#ff6a00;
+color:white;
+font-size:18px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border-radius:8px;
+border:none;
+}
+</style>
+
+</head>
+<body>
+
+<header>Sensi AI PRO 🎯</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>📱 Seu celular</h3>
+
+<label>FPS do aparelho</label>
+<select id="fps">
+<option value="60">60 FPS</option>
+<option value="90">90 FPS</option>
+<option value="120">120 FPS</option>
+</select>
+
+<label>Tipo de celular</label>
+<select id="tipo">
+<option value="fraco">Fraco</option>
+<option value="medio">Médio</option>
+<option value="forte">Forte</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSI</button>
+
+</div>
+
+<div class="card">
+
+<h3>🎯 Sensibilidade gerada</h3>
+
+<p>Geral: <span id="geral">-</span></p>
+<p>Red Dot: <span id="red">-</span></p>
+<p>2x: <span id="m2">-</span></p>
+<p>4x: <span id="m4">-</span></p>
+<p>AWM: <span id="awm">-</span></p>
+<p>Mira Livre: <span id="livre">-</span></p>
+<p>DPI recomendada: <span id="dpi">-</span></p>
+
+</div>
+
+</div>
+
+<script>
+
+function gerar(){
+
+let fps = document.getElementById("fps").value;
+let tipo = document.getElementById("tipo").value;
+
+let geral, red, m2, m4, awm, livre, dpi;
+
+// BASE DO SISTEMA IA
+
+if(tipo === "fraco"){
+geral = 92;
+red = 88;
+m2 = 80;
+m4 = 70;
+awm = 50;
+livre = 75;
+dpi = 520;
+}
+
+if(tipo === "medio"){
+geral = 95;
+red = 90;
+m2 = 83;
+m4 = 73;
+awm = 52;
+livre = 78;
+dpi = 540;
+}
+
+if(tipo === "forte"){
+geral = 98;
+red = 93;
+m2 = 85;
+m4 = 75;
+awm = 55;
+livre = 80;
+dpi = 580;
+}
+
+// ajuste por FPS
+
+if(fps == 120){
+geral += 1;
+red += 1;
+dpi += 10;
+}
+
+if(fps == 60){
+geral -= 1;
+red -= 1;
+}
+
+document.getElementById("geral").innerHTML = geral;
+document.getElementById("red").innerHTML = red;
+document.getElementById("m2").innerHTML = m2;
+document.getElementById("m4").innerHTML = m4;
+document.getElementById("awm").innerHTML = awm;
+document.getElementById("livre").innerHTML = livre;
+document.getElementById("dpi").innerHTML = dpi;
+
+}
+
+</script>
+
+</body>
+</html>
